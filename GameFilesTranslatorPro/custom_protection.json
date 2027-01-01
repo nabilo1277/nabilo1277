@@ -1,0 +1,507 @@
+{
+  "words": [
+    "N/A"
+  ],
+  "patterns": [
+    {
+      "pattern": "\\{[A-Za-z_][A-Za-z0-9_]*\\}",
+      "label": "PLACEHOLDER_CURLY",
+      "note": "Unity/Unreal/General: {player_name} {item_name} {value}"
+    },
+    {
+      "pattern": "\\{[0-9]+\\}",
+      "label": "PLACEHOLDER_INDEX",
+      "note": "Indexed placeholder: {0} {1} {2}"
+    },
+    {
+      "pattern": "\\{[A-Za-z_][A-Za-z0-9_]*:[^}]+\\}",
+      "label": "PLACEHOLDER_FORMAT",
+      "note": "Formatted placeholder: {value:F2} {count:D3}"
+    },
+    {
+      "pattern": "\\{[A-Za-z_][A-Za-z0-9_]*(\\|[^}]+)?\\}",
+      "label": "PLACEHOLDER_CURLY_PIPE",
+      "note": "Placeholder with fallback: {name|Unknown}"
+    },
+    {
+      "pattern": "\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}",
+      "label": "PLACEHOLDER_DOLLAR_CURLY",
+      "note": "Dollar-curly placeholder: ${player_name}"
+    },
+    {
+      "pattern": "\\$[A-Za-z_][A-Za-z0-9_]*",
+      "label": "PLACEHOLDER_DOLLAR",
+      "note": "Simple dollar placeholder: $player $score"
+    },
+    {
+      "pattern": "%[A-Za-z_][A-Za-z0-9_]*%",
+      "label": "PLACEHOLDER_PERCENT",
+      "note": "Percent-wrapped placeholder: %name% %value%"
+    },
+    {
+      "pattern": "%[1-9]\\$[sdf]",
+      "label": "PLACEHOLDER_PRINTF_POSITIONAL",
+      "note": "Positional printf: %1$s %2$d"
+    },
+    {
+      "pattern": "%[sdifg]",
+      "label": "PLACEHOLDER_PRINTF",
+      "note": "Standard printf: %s %d %f"
+    },
+    {
+      "pattern": "<[A-Za-z_][A-Za-z0-9_]*>",
+      "label": "PLACEHOLDER_ANGLE",
+      "note": "Angle-bracket placeholder: <PlayerName> <ItemCount>"
+    },
+    {
+      "pattern": "\\[\\[[A-Za-z_][A-Za-z0-9_ ]*\\]\\]",
+      "label": "PLACEHOLDER_DOUBLE_BRACKET",
+      "note": "Double-bracket placeholder: [[player]] [[location]]"
+    },
+    {
+      "pattern": "#\\{[A-Za-z_][A-Za-z0-9_]*\\}",
+      "label": "PLACEHOLDER_HASH_CURLY",
+      "note": "Hash-curly placeholder: #{name} #{count}"
+    },
+
+    {
+      "pattern": "\\\\r\\\\n",
+      "label": "ESCAPE_CRLF",
+      "note": "Windows line ending: \\r\\n"
+    },
+    {
+      "pattern": "\\\\n",
+      "label": "ESCAPE_NEWLINE",
+      "note": "Escaped newline: \\n"
+    },
+    {
+      "pattern": "\\\\r",
+      "label": "ESCAPE_CR",
+      "note": "Carriage return: \\r"
+    },
+    {
+      "pattern": "\\\\t",
+      "label": "ESCAPE_TAB",
+      "note": "Escaped tab: \\t"
+    },
+    {
+      "pattern": "\\\\\"",
+      "label": "ESCAPE_QUOTE",
+      "note": "Escaped quote: \\\""
+    },
+    {
+      "pattern": "\\\\'",
+      "label": "ESCAPE_SINGLE_QUOTE",
+      "note": "Escaped single quote: \\'"
+    },
+    {
+      "pattern": "\\\\\\\\",
+      "label": "ESCAPE_BACKSLASH",
+      "note": "Escaped backslash: \\\\"
+    },
+
+    {
+      "pattern": "<br\\s*/?>",
+      "label": "HTML_BR_LOWER",
+      "note": "HTML line break: <br> <br/>"
+    },
+    {
+      "pattern": "<BR\\s*/?>",
+      "label": "HTML_BR_UPPER",
+      "note": "HTML line break uppercase: <BR> <BR/>"
+    },
+    {
+      "pattern": "&amp;",
+      "label": "HTML_ENTITY_AMP",
+      "note": "HTML entity: &amp;"
+    },
+    {
+      "pattern": "&lt;",
+      "label": "HTML_ENTITY_LT",
+      "note": "HTML entity: &lt;"
+    },
+    {
+      "pattern": "&gt;",
+      "label": "HTML_ENTITY_GT",
+      "note": "HTML entity: &gt;"
+    },
+    {
+      "pattern": "&nbsp;",
+      "label": "HTML_ENTITY_NBSP",
+      "note": "HTML non-breaking space: &nbsp;"
+    },
+    {
+      "pattern": "&apos;",
+      "label": "HTML_ENTITY_APOS",
+      "note": "HTML entity: &apos;"
+    },
+    {
+      "pattern": "&quot;",
+      "label": "HTML_ENTITY_QUOT",
+      "note": "HTML entity: &quot;"
+    },
+
+    {
+      "pattern": "<b>",
+      "label": "UNITY_TAG_BOLD_OPEN",
+      "note": "Unity/TMP bold open tag"
+    },
+    {
+      "pattern": "</b>",
+      "label": "UNITY_TAG_BOLD_CLOSE",
+      "note": "Unity/TMP bold close tag"
+    },
+    {
+      "pattern": "<i>",
+      "label": "UNITY_TAG_ITALIC_OPEN",
+      "note": "Unity/TMP italic open tag"
+    },
+    {
+      "pattern": "</i>",
+      "label": "UNITY_TAG_ITALIC_CLOSE",
+      "note": "Unity/TMP italic close tag"
+    },
+    {
+      "pattern": "<u>",
+      "label": "UNITY_TAG_UNDERLINE_OPEN",
+      "note": "Unity/TMP underline open tag"
+    },
+    {
+      "pattern": "</u>",
+      "label": "UNITY_TAG_UNDERLINE_CLOSE",
+      "note": "Unity/TMP underline close tag"
+    },
+    {
+      "pattern": "<s>",
+      "label": "UNITY_TAG_STRIKE_OPEN",
+      "note": "Unity/TMP strikethrough open"
+    },
+    {
+      "pattern": "</s>",
+      "label": "UNITY_TAG_STRIKE_CLOSE",
+      "note": "Unity/TMP strikethrough close"
+    },
+    {
+      "pattern": "<color=#[0-9A-Fa-f]{3,8}>",
+      "label": "UNITY_TAG_COLOR_HEX",
+      "note": "Unity/TMP hex color: <color=#FF0000>"
+    },
+    {
+      "pattern": "<color=[a-z]+>",
+      "label": "UNITY_TAG_COLOR_NAME",
+      "note": "Unity/TMP named color: <color=red>"
+    },
+    {
+      "pattern": "</color>",
+      "label": "UNITY_TAG_COLOR_CLOSE",
+      "note": "Unity/TMP color close tag"
+    },
+    {
+      "pattern": "<size=[0-9]+(px|em|%|vw|vh)?>",
+      "label": "UNITY_TAG_SIZE",
+      "note": "Unity/TMP font size: <size=24> <size=120%>"
+    },
+    {
+      "pattern": "</size>",
+      "label": "UNITY_TAG_SIZE_CLOSE",
+      "note": "Unity/TMP size close tag"
+    },
+    {
+      "pattern": "<sprite=[0-9]+>",
+      "label": "UNITY_TAG_SPRITE_INDEX",
+      "note": "Unity/TMP sprite by index: <sprite=0>"
+    },
+    {
+      "pattern": "<sprite name=[^>]+>",
+      "label": "UNITY_TAG_SPRITE_NAME",
+      "note": "Unity/TMP sprite by name: <sprite name=icon_hp>"
+    },
+    {
+      "pattern": "<sprite=[^>]+>",
+      "label": "UNITY_TAG_SPRITE",
+      "note": "Unity/TMP sprite generic: <sprite=icon>"
+    },
+    {
+      "pattern": "<font=[^>]+>",
+      "label": "UNITY_TAG_FONT",
+      "note": "Unity/TMP font change: <font=Arial>"
+    },
+    {
+      "pattern": "</font>",
+      "label": "UNITY_TAG_FONT_CLOSE",
+      "note": "Unity/TMP font close tag"
+    },
+    {
+      "pattern": "<alpha=#[0-9A-Fa-f]{2}>",
+      "label": "UNITY_TAG_ALPHA",
+      "note": "Unity/TMP alpha: <alpha=#FF>"
+    },
+    {
+      "pattern": "<mark=#[0-9A-Fa-f]{3,8}>",
+      "label": "UNITY_TAG_MARK",
+      "note": "Unity/TMP highlight mark"
+    },
+    {
+      "pattern": "</mark>",
+      "label": "UNITY_TAG_MARK_CLOSE",
+      "note": "Unity/TMP mark close"
+    },
+    {
+      "pattern": "<indent=[0-9]+(px|em|%)?>" ,
+      "label": "UNITY_TAG_INDENT",
+      "note": "Unity/TMP indent: <indent=10%>"
+    },
+    {
+      "pattern": "</indent>",
+      "label": "UNITY_TAG_INDENT_CLOSE",
+      "note": "Unity/TMP indent close"
+    },
+    {
+      "pattern": "<pos=[0-9]+(px|em|%)?>",
+      "label": "UNITY_TAG_POS",
+      "note": "Unity/TMP horizontal position"
+    },
+    {
+      "pattern": "<voffset=[^>]+>",
+      "label": "UNITY_TAG_VOFFSET",
+      "note": "Unity/TMP vertical offset"
+    },
+    {
+      "pattern": "</voffset>",
+      "label": "UNITY_TAG_VOFFSET_CLOSE",
+      "note": "Unity/TMP voffset close"
+    },
+    {
+      "pattern": "<cspace=[^>]+>",
+      "label": "UNITY_TAG_CSPACE",
+      "note": "Unity/TMP character spacing"
+    },
+    {
+      "pattern": "</cspace>",
+      "label": "UNITY_TAG_CSPACE_CLOSE",
+      "note": "Unity/TMP cspace close"
+    },
+    {
+      "pattern": "<mspace=[^>]+>",
+      "label": "UNITY_TAG_MSPACE",
+      "note": "Unity/TMP monospace"
+    },
+    {
+      "pattern": "</mspace>",
+      "label": "UNITY_TAG_MSPACE_CLOSE",
+      "note": "Unity/TMP mspace close"
+    },
+    {
+      "pattern": "<line-height=[^>]+>",
+      "label": "UNITY_TAG_LINE_HEIGHT",
+      "note": "Unity/TMP line height"
+    },
+    {
+      "pattern": "<link=[^>]+>",
+      "label": "UNITY_TAG_LINK",
+      "note": "Unity/TMP hyperlink: <link=url>"
+    },
+    {
+      "pattern": "</link>",
+      "label": "UNITY_TAG_LINK_CLOSE",
+      "note": "Unity/TMP link close"
+    },
+    {
+      "pattern": "<noparse>",
+      "label": "UNITY_TAG_NOPARSE_OPEN",
+      "note": "Unity/TMP noparse open — prevents tag parsing"
+    },
+    {
+      "pattern": "</noparse>",
+      "label": "UNITY_TAG_NOPARSE_CLOSE",
+      "note": "Unity/TMP noparse close"
+    },
+    {
+      "pattern": "<rotate=[^>]+>",
+      "label": "UNITY_TAG_ROTATE",
+      "note": "Unity/TMP character rotation"
+    },
+    {
+      "pattern": "</rotate>",
+      "label": "UNITY_TAG_ROTATE_CLOSE",
+      "note": "Unity/TMP rotate close"
+    },
+    {
+      "pattern": "<uppercase>",
+      "label": "UNITY_TAG_UPPERCASE",
+      "note": "Unity/TMP force uppercase"
+    },
+    {
+      "pattern": "</uppercase>",
+      "label": "UNITY_TAG_UPPERCASE_CLOSE",
+      "note": "Unity/TMP uppercase close"
+    },
+    {
+      "pattern": "<lowercase>",
+      "label": "UNITY_TAG_LOWERCASE",
+      "note": "Unity/TMP force lowercase"
+    },
+    {
+      "pattern": "</lowercase>",
+      "label": "UNITY_TAG_LOWERCASE_CLOSE",
+      "note": "Unity/TMP lowercase close"
+    },
+    {
+      "pattern": "<smallcaps>",
+      "label": "UNITY_TAG_SMALLCAPS",
+      "note": "Unity/TMP small caps"
+    },
+    {
+      "pattern": "</smallcaps>",
+      "label": "UNITY_TAG_SMALLCAPS_CLOSE",
+      "note": "Unity/TMP smallcaps close"
+    },
+    {
+      "pattern": "<sup>",
+      "label": "UNITY_TAG_SUP",
+      "note": "Unity/TMP superscript"
+    },
+    {
+      "pattern": "</sup>",
+      "label": "UNITY_TAG_SUP_CLOSE",
+      "note": "Unity/TMP superscript close"
+    },
+    {
+      "pattern": "<sub>",
+      "label": "UNITY_TAG_SUB",
+      "note": "Unity/TMP subscript"
+    },
+    {
+      "pattern": "</sub>",
+      "label": "UNITY_TAG_SUB_CLOSE",
+      "note": "Unity/TMP subscript close"
+    },
+
+    {
+      "pattern": "NSLOCTEXT\\(\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"[^\"]*\"\\)",
+      "label": "UNREAL_NSLOCTEXT",
+      "note": "Unreal NSLOCTEXT macro — full match protected"
+    },
+    {
+      "pattern": "LOCTEXT\\(\"[^\"]*\",\\s*\"[^\"]*\"\\)",
+      "label": "UNREAL_LOCTEXT",
+      "note": "Unreal LOCTEXT macro"
+    },
+    {
+      "pattern": "FText::FromString\\([^)]*\\)",
+      "label": "UNREAL_FTEXT",
+      "note": "Unreal FText::FromString call"
+    },
+    {
+      "pattern": "\\{[A-Za-z_][A-Za-z0-9_]*\\|[^}]+\\}",
+      "label": "UNREAL_ARG_PIPE",
+      "note": "Unreal format argument: {PlayerName|player}"
+    },
+    {
+      "pattern": "<RichText\\.([A-Za-z0-9_]+)>",
+      "label": "UNREAL_RICHTEXT_TAG",
+      "note": "Unreal RichText decorator: <RichText.Bold>"
+    },
+    {
+      "pattern": "</>",
+      "label": "UNREAL_RICHTEXT_CLOSE",
+      "note": "Unreal RichText generic close tag"
+    },
+    {
+      "pattern": "<([A-Za-z0-9_]+) [A-Za-z]+=\"[^\"]+\"/>",
+      "label": "UNREAL_RICHTEXT_ATTR",
+      "note": "Unreal RichText with attribute: <img src=\"icon\"/>"
+    },
+
+    {
+      "pattern": "\\\\V\\[[0-9]+\\]",
+      "label": "RPGMAKER_VAR",
+      "note": "RPG Maker variable: \\V[1]"
+    },
+    {
+      "pattern": "\\\\N\\[[0-9]+\\]",
+      "label": "RPGMAKER_ACTOR_NAME",
+      "note": "RPG Maker actor name: \\N[1]"
+    },
+    {
+      "pattern": "\\\\P\\[[0-9]+\\]",
+      "label": "RPGMAKER_PARTY_NAME",
+      "note": "RPG Maker party member name: \\P[1]"
+    },
+    {
+      "pattern": "\\\\G",
+      "label": "RPGMAKER_GOLD",
+      "note": "RPG Maker currency symbol: \\G"
+    },
+    {
+      "pattern": "\\\\C\\[[0-9]+\\]",
+      "label": "RPGMAKER_COLOR",
+      "note": "RPG Maker text color: \\C[2]"
+    },
+    {
+      "pattern": "\\\\I\\[[0-9]+\\]",
+      "label": "RPGMAKER_ICON",
+      "note": "RPG Maker icon: \\I[64]"
+    },
+    {
+      "pattern": "\\\\\\{",
+      "label": "RPGMAKER_SIZE_UP",
+      "note": "RPG Maker increase font size: \\{"
+    },
+    {
+      "pattern": "\\\\\\}",
+      "label": "RPGMAKER_SIZE_DOWN",
+      "note": "RPG Maker decrease font size: \\}"
+    },
+    {
+      "pattern": "\\\\\\.",
+      "label": "RPGMAKER_PAUSE_QUARTER",
+      "note": "RPG Maker quarter-second pause: \\."
+    },
+    {
+      "pattern": "\\\\\\|",
+      "label": "RPGMAKER_PAUSE_FULL",
+      "note": "RPG Maker full-second pause: \\|"
+    },
+    {
+      "pattern": "\\\\!",
+      "label": "RPGMAKER_WAIT_INPUT",
+      "note": "RPG Maker wait for input: \\!"
+    },
+    {
+      "pattern": "\\\\>",
+      "label": "RPGMAKER_FAST_FORWARD",
+      "note": "RPG Maker fast-forward text start: \\>"
+    },
+    {
+      "pattern": "\\\\<",
+      "label": "RPGMAKER_FAST_FORWARD_END",
+      "note": "RPG Maker fast-forward text end: \\<"
+    },
+    {
+      "pattern": "\\\\\\^",
+      "label": "RPGMAKER_NO_WAIT",
+      "note": "RPG Maker close window without wait: \\^"
+    },
+    {
+      "pattern": "\\\\FS\\[[0-9]+\\]",
+      "label": "RPGMAKER_FONT_SIZE",
+      "note": "RPG Maker MZ font size plugin: \\FS[28]"
+    },
+    {
+      "pattern": "\\\\OC\\[[0-9]+\\]",
+      "label": "RPGMAKER_OUTLINE_COLOR",
+      "note": "RPG Maker MZ outline color: \\OC[1]"
+    },
+    {
+      "pattern": "\\\\PX\\[[0-9]+\\]",
+      "label": "RPGMAKER_POS_X",
+      "note": "RPG Maker text X position: \\PX[100]"
+    },
+    {
+      "pattern": "\\\\PY\\[[0-9]+\\]",
+      "label": "RPGMAKER_POS_Y",
+      "note": "RPG Maker text Y position: \\PY[50]"
+    }
+  ]
+}

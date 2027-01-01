@@ -1,0 +1,21 @@
+{
+  "_help": [
+    "أنماط JSON للتقاط النصوص التي تحتاج ترجمة فقط (تُطبَّق على ملفات .json وعلى TextAsset داخل .ab/.bundle).",
+    "list_path: مسار القائمة داخل JSON (مثلاً Translations أو Data.Strings؛ فارغ = القائمة في الجذر).",
+    "key_field: الحقل الذي يُعرض كاسم للصف ولا يُترجم. value_field: الحقل (أو قائمة حقول) المراد ترجمته.",
+    "skip_no_letters: تخطّي القيم التي لا تحتوي حروفاً بعد حذف الوسوم <..> والمتغيرات {..} (أرقام، رموز، {0}).",
+    "skip_regex: تعابير نمطية؛ أي قيمة تطابق إحداها تُتخطى. enabled=false يعطّل النمط.",
+    "إن لم يطابق أي نمط هنا يُجرَّب كشف تلقائي صارم (Key/Id/Term + Value/Text/Translation)."
+  ],
+  "patterns": [
+    {
+      "name": "Translations Key/Version/Value",
+      "enabled": true,
+      "list_path": "Translations",
+      "key_field": "Key",
+      "value_field": "Value",
+      "skip_no_letters": true,
+      "skip_regex": []
+    }
+  ]
+}
