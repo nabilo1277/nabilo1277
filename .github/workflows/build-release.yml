@@ -1,0 +1,58 @@
+name: بناء ونشر EXE (Build & Publish EXE)
+
+# يُشغّل:
+#   1) عند دفع وسمة (tag) مثل v3.8.50
+#   2) يدوياً من علامة تبويب Actions (يُطلب إدخال الوسمة)
+#
+# يُنشئ GitHub Release يحتوي:
+#   - ZIP محمول جاهز للتشغيل (يضم GameTranslatorPro.exe)
+#   - GameTranslatorPro.exe (المجلد الكامل مضغوط أيضاً في الـ ZIP)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "وسمة الإصدار (مثال: v3.8.50)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: بناء EXE على Windows
+    runs-on: windows-latest
+    steps:
+      - name: سحب المصدر
+        uses: actions/checkout@v4
+
+      - name: إعداد بايثون 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: تثبيت المتطلبات
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: بناء الـ EXE والـ ZIP المحمول
+        run: |
+          python build_exe.py --zip --no-installer
+
+      - name: رفع الإصدار (Release) للجميع
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Game Files Translator Pro ${{ github.event.inputs.tag || github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          draft: false
+          prerelease: false
+          files: |
+            dist_zip/*-portable.zip
+            dist/GameTranslatorPro/GameTranslatorPro.exe

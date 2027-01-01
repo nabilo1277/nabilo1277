@@ -12,6 +12,31 @@
 
 ---
 
+## ⬇️ التنزي ل (EXE جاهز للجميع)
+
+البرنامج يُنشر كـ **Release** على GitHub، ويُبنى آلياً على Windows:
+
+1. افتح صفحة **[Releases](https://github.com/nabilo1277/nabilo1277/releases)**.
+2. حمّل **`GameFilesTranslatorPro-<الإصدار>-portable.zip`**.
+3. فك الضغط في أي مجلد قابل للكتابة (سطح المكتب أو Documents).
+4. شغّل **`GameTranslatorPro.exe`** — بدون Python.
+
+> الإعدادات والقاموس والسجلات تُحفظ بجانب الحزمة (وضع محمول).
+> لا تضع الحزمة في `C:\Program Files`.
+
+**كيف يظهر الإصدار الجديد تلقائياً؟** ادفع وسمة (tag) بالشكل `v3.8.51`:
+
+```bat
+git tag v3.8.51
+git push origin v3.8.51
+```
+
+يُشغّل سير العمل `.github/workflows/build-release.yml` تلقائياً، يبني الـ EXE على
+Windows، ويرفع Release تلقائياً. أو شغّله يدوياً من علامة تبويب **Actions**
+(`workflow_dispatch`) بإدخال الوسمة.
+
+---
+
 ## 📖 المحتوى
 
 - [نبذة](#نبذة)
