@@ -1,0 +1,27 @@
+# ‎تم إصلاح جذور انهيار الخروج مع PySide6 6.12+ داخل الكود نفسه (إدارة دورة
+# الحياة في ui/qt_lifecycle.py، تفكيك SettingsDialog/ProtectionManagerDialog،
+# وكسر الدورات المرجعية وتفريغ كاش QPixmap قبل هدم QApplication).
+# أُبقي قيد <6.12 كحزام أمان احتياطي؛ ويمكن رفعه بعد التحقق الميداني على 6.12+.
+PySide6>=6.5.0,<6.12
+deep-translator==1.11.4
+requests>=2.32,<3   # كان ==2.31.0: ثغرة تتحقق (CVE-2024-35193/35195) — 2.32 تضبط التحقق
+chardet==5.2.0
+UnityPy>=1.20.0
+pycryptodome>=3.18.0   # فك تشفير حزم pak (AES)
+lz4>=4.0.0             # ضغط LZ4 في حزم pak
+zstandard>=0.21.0      # ضغط Zstd في حزم pak
+lxml>=5.3  # كان ==5.1.0: لا تُبنى على بايثون 3.13 (CI)
+langdetect==1.0.9
+beautifulsoup4==4.12.0
+translators==5.8.9
+
+# اختياري — عدسة اللعبة (OCR). البرنامج يعمل بلا Tesseract: الميزة تُعطَّل فقط.
+# pytesseract غير مطلوب: نستدعي tesseract مباشرة. ثبّت المحرّك نفسه:
+#   Windows:  winget install UB-Mannheim.TesseractOCR   (ثم أعد تشغيل البرنامج)
+#   Linux:    sudo apt install tesseract-ocr tesseract-ocr-ara
+#   macOS:    brew install tesseract tesseract-lang
+
+# اختياري — الترجمة المحلية بلا إنترنت (NLLB / CTranslate2). البرنامج يعمل بلاها:
+# الميزة تُعطَّل فقط، ويستطيع «مدير النماذج» تثبيتها من داخل البرنامج.
+#   python -m pip install ctranslate2>=3.22 tokenizers
+# حجم النموذج 650 ميغا (600M) أو 1.4 غيغا (1.3B)، ويُحمَّل مرة واحدة من الواجهة.

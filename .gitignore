@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# بناء البرنامج
+dist/
+dist_zip/
+dist_installer/
+build/
+*.spec.bak
+
+# بيانات البرنامج أثناء التشغيل
+logs/
+resources/
+*.bak?
+
+# ذاكرة الترجمة
+translation_memory.db
+*.db-journal
+
+# أدوات وأ editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
