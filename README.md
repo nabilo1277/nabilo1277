@@ -12,12 +12,12 @@
 
 ---
 
-## ⬇️ التنزي ل (EXE جاهز للجميع)
+## ⬇️ التنزيل (EXE جاهز للجميع)
 
-البرنامج يُنشر كـ **Release** على GitHub، ويُبنى آلياً على Windows:
+البرنامج يُوزَّع كـ **حزمة محمولة جاهزة** على Windows، دون نشر الشيفرة المصدرية:
 
-1. افتح صفحة **[Releases](https://github.com/nabilo1277/nabilo1277/releases)**.
-2. حمّل **`GameFilesTranslatorPro-<الإصدار>-portable.zip`**.
+1. افتح صفحة **[Releases](https://github.com/nabilo1277/GameFilesTranslatorPro-Download/releases)**.
+2. حمّل **`GameTranslatorPro-<الإصدار>-portable.zip`**.
 3. فك الضغط في أي مجلد قابل للكتابة (سطح المكتب أو Documents).
 4. شغّل **`GameTranslatorPro.exe`** — بدون Python.
 
@@ -32,8 +32,9 @@ git push origin v3.8.51
 ```
 
 يُشغّل سير العمل `.github/workflows/build-release.yml` تلقائياً، يبني الـ EXE على
-Windows، ويرفع Release تلقائياً. أو شغّله يدوياً من علامة تبويب **Actions**
-(`workflow_dispatch`) بإدخال الوسمة.
+Windows، وينشر **ZIP المحمول فقط** في مستودع التحميل العام. أو شغّله يدوياً من
+علامة تبويب **Actions** (`workflow_dispatch`) بإدخال الوسمة.
+إعداد المفتاح لمرة واحدة موثّق في [PUBLISHING.md](PUBLISHING.md).
 
 ---
 

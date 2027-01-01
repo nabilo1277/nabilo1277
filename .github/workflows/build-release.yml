@@ -1,12 +1,15 @@
-name: بناء ونشر EXE (Build & Publish EXE)
+name: بناء EXE ونشر الحزمة المحمولة فقط
 
-# يُشغّل:
-#   1) عند دفع وسمة (tag) مثل v3.8.50
-#   2) يدوياً من علامة تبويب Actions (يُطلب إدخال الوسمة)
+# التوزيع بلا شيفرة مصدرية:
+#   - المستودع هذا (المصدر) خاص — لا يُنشأ فيه أي Release، لأن GitHub يرفق
+#     تلقائياً أرشيفَي «Source code» بكل Release.
+#   - يُبنى EXE على Windows، ثم يُرفع **ZIP المحمول فقط** إلى مستودع التحميل
+#     العام المحدَّد في PUBLISH_REPO باستخدام secrets.RELEASES_TOKEN.
+#   - إن لم يُضبط المفتاح، تبقى الحزمة كأرتفاع (Artifact) خاص في Actions
+#     لتنزيلها يدوياً ورفعها إلى Google Drive أو مستودع التحميل.
 #
-# يُنشئ GitHub Release يحتوي:
-#   - ZIP محمول جاهز للتشغيل (يضم GameTranslatorPro.exe)
-#   - GameTranslatorPro.exe (المجلد الكامل مضغوط أيضاً في الـ ZIP)
+# يُشغّل عند دفع وسمة v* أو يدوياً من Actions (workflow_dispatch).
+# راجع PUBLISHING.md لإعداد المفتاح مرة واحدة.
 
 on:
   push:
@@ -15,16 +18,21 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "وسمة الإصدار (مثال: v3.8.50)"
+        description: "وسمة الإصدار (مثال: v3.8.51)"
         required: true
         type: string
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  # مستودع عام منفصل يحتوي الحزم المبنية فقط — بلا أي ملف .py
+  PUBLISH_REPO: nabilo1277/GameFilesTranslatorPro-Download
+  RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
 
 jobs:
   build:
-    name: بناء EXE على Windows
+    name: بناء EXE ونشر ZIP فقط
     runs-on: windows-latest
     steps:
       - name: سحب المصدر
@@ -41,18 +49,43 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: بناء الـ EXE والـ ZIP المحمول
-        run: |
-          python build_exe.py --zip --no-installer
+      - name: الفحوص وبناء EXE والحزمة المحمولة
+        # build_exe.py يشغّل qa.win_compat_check و qa.formats_smoke قبل PyInstaller
+        run: python build_exe.py --zip --no-installer
 
-      - name: رفع الإصدار (Release) للجميع
-        uses: softprops/action-gh-release@v2
+      - name: التحقق من المخرجات
+        shell: bash
+        run: |
+          set -e
+          test -f dist/GameTranslatorPro/GameTranslatorPro.exe
+          ls -lh dist_zip/*-portable.zip
+
+      - name: حفظ الحزمة كأرتفاع خاص في Actions
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
-          name: Game Files Translator Pro ${{ github.event.inputs.tag || github.ref_name }}
-          body_path: RELEASE_NOTES.md
-          draft: false
-          prerelease: false
-          files: |
-            dist_zip/*-portable.zip
-            dist/GameTranslatorPro/GameTranslatorPro.exe
+          name: GameFilesTranslatorPro-portable
+          path: dist_zip/*-portable.zip
+          if-no-files-found: error
+
+      - name: نشر ZIP فقط إلى مستودع التحميل العام
+        if: env.RELEASES_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        shell: bash
+        run: |
+          set -e
+          ZIP=$(ls dist_zip/*-portable.zip | head -1)
+          sed "s|__VERSION__|$TAG|g" RELEASE_NOTES.md > release_notes.txt
+          if gh release view "$TAG" --repo "$PUBLISH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --repo "$PUBLISH_REPO" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --repo "$PUBLISH_REPO" \
+              --title "Game Files Translator Pro $TAG" \
+              --notes-file release_notes.txt
+          fi
+
+      - name: تنبيه عند غياب مفتاح النشر
+        if: env.RELEASES_TOKEN == ''
+        run: echo "::warning::لم يُضبط RELEASES_TOKEN — لم يُنشر شيء. الحزمة متاحة كأرتفاع في Actions. راجع PUBLISHING.md"

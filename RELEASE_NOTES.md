@@ -1,6 +1,7 @@
-# Game Files Translator Pro — الإصدار ${{ github.event.inputs.tag || github.ref_name }}
+# Game Files Translator Pro — الإصدار __VERSION__
 
 نسخة **Windows** جاهزة للتشغيل، بدون حاجة إلى Python.
+يحتوي هذا الإصدار على الحزمة المحمولة فقط، دون شيفرة مصدرية.
 
 ## 📦 محتويات هذا الإصدار
 
@@ -42,4 +43,3 @@ GameFilesTranslatorPro-<ver>-portable.zip
 ---
 
 © 2026 Xmaghrabi — جميع الحقوق محفوظة.
-المصدر الكامل متوفر في هذا المستودع.
